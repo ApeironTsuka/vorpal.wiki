@@ -13,7 +13,7 @@ setInterval(function () {
   vorpal.ui.redraw('\n\n' + Math.random() + '\n\n');
 });
 ```
-*Note: If `vorpal` is currently mid a prompt, it the prompt will not be drawn after `ui.redraw` is called. To re-show the prompt, use `ui.redraw.done()` or `ui.redraw.clear()`*
+*Note: If `vorpal` is currently mid a prompt, it the prompt will not be drawn after `ui.redraw` is called. To re-show the prompt, use `ui.redraw.done()` or `ui.redraw.clear()` afterwards.*
 
 ### ui.redraw.clear()
 
