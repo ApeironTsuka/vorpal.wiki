@@ -7,7 +7,7 @@ Provides tools for direct and easy manipulation of your screen, including editin
 - [`ui.delimiter`](#uidelimitertext)
 - [`ui.input`](#uiinputtext)
 - [`ui.imprint`](#uiimprint)
-- [`ui.redraw`](#uiredrawtexttext)
+- [`ui.redraw`](#uiredrawtext-text)
 - [`ui.redraw.clear`](#uiredrawclear)
 - [`ui.redraw.done`](#uiredrawdone)
 
