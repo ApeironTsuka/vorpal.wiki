@@ -19,8 +19,6 @@ setInterval(function() {
 ```bash
 NaN: NaN: NaN: NaN: NaN: 
 ```
-
-
 #### ui.input([text])
 
 Gets or sets the the user's input text on the current `vorpal` prompt. If no parameter is passed, the current input will be gotten. Otherwise, the input will be overridden. 
@@ -38,8 +36,21 @@ NaNNaNNaN
 NaNNaNNaNNaN
 app$ NaNNaNNaNNaN
 ```
+#### ui.imprint()
 
+Logs current prompt `delimiter` and `input` values, and returns to the same prompt. This is good for uses such as tabbed auto-completion.
 
+```js
+setTimeout(function() {
+  vorpal.ui.imprint();
+  vorpal.log('cheese  pepperoni  olives  anchovies');
+}, 2000);
+```
+```bash
+app~$ i want
+cheese  pepperoni  olives  anchovies
+app~$ i want
+```
 
 #### ui.redraw(text[, text...])
 
