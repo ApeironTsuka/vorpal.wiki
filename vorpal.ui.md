@@ -6,10 +6,10 @@ Provides tools for direct and easy manipulation of your screen, including editin
 
 - [`ui.delimiter`](#uidelimitertext)
 - [`ui.input`](#uiinputtext)
-- [`ui.imprint`](uiimprint)
-- [`ui.redraw`](uiredrawtexttext)
-- [`ui.redraw.clear`](uiredrawclear)
-- [`ui.redraw.done`](uiredrawdone)
+- [`ui.imprint`](#uiimprint)
+- [`ui.redraw`](#uiredrawtexttext)
+- [`ui.redraw.clear`](#uiredrawclear)
+- [`ui.redraw.done`](#uiredrawdone)
 
 #### ui.delimiter([text])
 
