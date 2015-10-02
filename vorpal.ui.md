@@ -26,6 +26,8 @@ setInterval(function() {
 ```bash
 NaN: NaN: NaN: NaN: NaN: 
 ```
+*This delimiter is temporary and will reset to `vorpal`'s last set delimiter on the next prompt, as set by `vorpal.delimiter`.
+
 #### ui.input([text])
 
 Gets or sets the the user's input text on the current `vorpal` prompt. If no parameter is passed, the current input will be gotten. Otherwise, the input will be overridden. 
