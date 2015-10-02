@@ -5,11 +5,11 @@ Provides tools for direct and easy manipulation of your screen, including editin
 ## API
 
 - [`ui.delimiter`](#uidelimitertext)
-- [`ui.input`]()
-- [`ui.imprint`]()
-- [`ui.redraw`]()
-- [`ui.redraw.clear`]()
-- [`ui.redraw.done`]()
+- [`ui.input`](#uiinputtext)
+- [`ui.imprint`](uiimprint)
+- [`ui.redraw`](uiredrawtexttext)
+- [`ui.redraw.clear`](uiredrawclear)
+- [`ui.redraw.done`](uiredrawdone)
 
 #### ui.delimiter([text])
 
