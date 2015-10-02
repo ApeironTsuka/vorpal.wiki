@@ -4,6 +4,26 @@ Provides tools for direct and easy manipulation of your screen, including editin
 
 ## API
 
+#### ui.input([text])
+
+Gets or sets the the user's input text on the current `vorpal` prompt. If no parameter is passed, the current input will be gotten. Otherwise, the input will be overridden. 
+
+```js
+setInterval(function() {
+  vorpal.ui.input(vorpal.ui.input() + 'NaN');
+  vorpal.log(vorpal.ui.input());
+}, 1000);
+```
+```bash
+NaN
+NaNNaN
+NaNNaNNaN
+NaNNaNNaNNaN
+app$ NaNNaNNaNNaN
+```
+
+
+
 #### ui.redraw(text[, text...])
 
 Re-draws the screen. This method exposes the [`logUpdate`](https://github.com/sindresorhus/log-update) library by Sindre Sorhus.
