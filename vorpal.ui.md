@@ -4,6 +4,13 @@ Provides tools for direct and easy manipulation of your screen, including editin
 
 ## API
 
+- [`ui.delimiter`](#uidelimitertext)
+- [`ui.input`]()
+- [`ui.imprint`]()
+- [`ui.redraw`]()
+- [`ui.redraw.clear`]()
+- [`ui.redraw.done`]()
+
 #### ui.delimiter([text])
 
 Gets or sets the the user's delimiter (message) on the current `vorpal` prompt. If no parameter is passed, the current delimiter will be gotten. Otherwise, the delimiter will be overridden. 
