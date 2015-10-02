@@ -4,6 +4,21 @@ Provides tools for direct and easy manipulation of your screen, including editin
 
 ## API
 
+#### ui.delimiter([text])
+
+```js
+vorpal.ui.delimiter('NaN: ');
+setInterval(function() {
+  vorpal.ui.delimiter(vorpal.ui.delimiter() + 'NaN: ');
+}, 1000);
+```
+*After running for 4 seconds:*
+
+```bash
+NaN: NaN: NaN: NaN: NaN: 
+```
+
+
 #### ui.input([text])
 
 Gets or sets the the user's input text on the current `vorpal` prompt. If no parameter is passed, the current input will be gotten. Otherwise, the input will be overridden. 
