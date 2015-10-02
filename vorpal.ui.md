@@ -7,6 +7,9 @@ Provides tools for direct and easy manipulation of your screen, including editin
 - [`ui.delimiter`](#uidelimitertext)
 - [`ui.input`](#uiinputtext)
 - [`ui.imprint`](#uiimprint)
+- [`ui.submit`](#uisubmittext)
+- [`ui.cancel`](#uicancel)
+- [`ui.imprint`](#uiimprint)
 - [`ui.redraw`](#uiredrawtext-text)
 - [`ui.redraw.clear`](#uiredrawclear)
 - [`ui.redraw.done`](#uiredrawdone)
@@ -59,6 +62,39 @@ setTimeout(function() {
 app~$ i want
 cheese  pepperoni  olives  anchovies
 app~$ i want
+```
+#### ui.submit(text)
+
+##### *Unstable*
+
+Submits the active `vorpal` prompt as if the user entered a command and pressed enter. The `text` is the value passed as the result of the command.
+
+```js
+setTimeout(function() {
+  vorpal.ui.submit('help');
+}, 2000);
+```
+```bash
+app~$ help
+...
+...
+app~$
+```
+
+#### ui.cancel()
+
+##### *Unstable*
+
+Cancels the active `vorpal` prompt. This will break the regular `vorpal` prompt loop, and will, if nothing else is executed afterward, therefore exit the application.  This can also be used to cancel custom `Inquirer` prompts called within a command's execution. When cancelled, the command's callback is not called.
+
+```js
+setTimeout(function() {
+  vorpal.ui.cancel();
+}, 2000);
+```
+```bash
+app~$ 
+$ (app exits)
 ```
 
 #### ui.redraw(text[, text...])
