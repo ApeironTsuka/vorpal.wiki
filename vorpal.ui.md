@@ -24,12 +24,12 @@ setInterval(function() {
   vorpal.ui.delimiter(vorpal.ui.delimiter() + 'NaN: ');
 }, 1000);
 ```
-*After running for 4 seconds:*
+After running for 4 seconds:
 
 ```bash
 NaN: NaN: NaN: NaN: NaN: 
 ```
-*This delimiter is temporary and will reset to `vorpal`'s last set delimiter on the next prompt, as set by `vorpal.delimiter`.
+*This delimiter is temporary and will reset to `vorpal`'s last set delimiter on the next prompt, as set by `vorpal.delimiter`.*
 
 #### ui.input([text])
 
