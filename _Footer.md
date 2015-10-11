@@ -1,1 +1,1 @@
-<p align='center'>[command]() • [mode]() • [catch]() • [commandInstance]() • [use]() • [delimiter]() • [show]() • [exec]()</p>
+<p align='center'><a href='#'>command</a> • <a href='#'>mode</a> • <a href='#'>catch</a> • <a href='#'>commandInstance</a> • <a href='#'>use</a> • <a href='#'>delimiter</a> • <a href='#'>show</a> • <a href='#'>exec</a></p>
