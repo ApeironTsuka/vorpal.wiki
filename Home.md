@@ -1,5 +1,9 @@
 ## API
 
+#### [`vorpal`](https://github.com/dthree/vorpal/wiki/vorpal.command)
+
+Basic methods for a Vorpal instance, including an API for argument parsing, prompt control, logging, extensions and automation.
+
 #### [`vorpal.command`](https://github.com/dthree/vorpal/wiki/vorpal.command)
 
 Create and customize the commands for your interactive CLI.
