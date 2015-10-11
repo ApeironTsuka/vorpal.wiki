@@ -23,3 +23,11 @@ Tools for direct and easy manipulation of your screen, including editing the pro
 #### [`CommandInstance`](https://github.com/dthree/vorpal/wiki/api-|-CommandInstance)
 
 When a command is fired in Vorpal a `commandInstance` is created and exposed through the `this` in the context of the command. The instance exposes methods for logging and prompting mid-command.
+
+## [`Creating Extensions`](https://github.com/dthree/vorpal/wiki/creating-extensions)
+
+You can build and publish your own extensions for Vorpal.
+
+## [`Events`](https://github.com/dthree/vorpal/wiki/events)
+
+Vorpal is an event emitter and exposes custom events, useful for a programmatic control of Vorpal.
