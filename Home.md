@@ -26,10 +26,10 @@ When a command is fired in Vorpal a `commandInstance` is created and exposed thr
 
 ---
 
-### [`Creating Extensions`](https://github.com/dthree/vorpal/wiki/creating-extensions)
+### [Creating Extensions](https://github.com/dthree/vorpal/wiki/creating-extensions)
 
 You can build and publish your own extensions for Vorpal.
 
-### [`Events`](https://github.com/dthree/vorpal/wiki/events)
+### [Events](https://github.com/dthree/vorpal/wiki/events)
 
 Vorpal is an event emitter and exposes custom events, useful for a programmatic control of Vorpal.
