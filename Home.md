@@ -1,6 +1,6 @@
 ## API
 
-#### [`vorpal`](https://github.com/dthree/vorpal/wiki/vorpal.command)
+#### [`vorpal`](https://github.com/dthree/vorpal/wiki/vorpal)
 
 Basic methods for a Vorpal instance, including an API for argument parsing, prompt control, logging, extensions and automation.
 
@@ -19,3 +19,7 @@ A special type of command that's fired when the user runs text that hasn't been 
 #### [`vorpal.ui`](https://github.com/dthree/vorpal/wiki/vorpal.ui)
 
 Tools for direct and easy manipulation of your screen, including editing the prompt, user input and re-drawing the screen.
+
+#### [`CommandInstance`](https://github.com/dthree/vorpal/wiki/CommandInstance)
+
+When a command is fired in Vorpal a `commandInstance` is created and exposed through the `this` in the context of the command. The instance exposes methods for logging and prompting mid-command.
