@@ -6,7 +6,7 @@ Create and customize the commands for your interactive CLI.
 
 #### [`vorpal.mode`](https://github.com/dthree/vorpal/wiki/vorpal.mode)
 
-A special type of `command` that puts the user into a mode wherein everything typed is taken as a literal command.
+A special type of `command` that puts the user into a mode where-in everything typed is taken as a literal command.
 
 #### [`vorpal.catch`](https://github.com/dthree/vorpal/wiki/vorpal.catch)
 
