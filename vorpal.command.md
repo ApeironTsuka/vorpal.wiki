@@ -352,3 +352,7 @@ $myapp~$ order pizza pepperoni some other args -pod --size "medium" --no-anchovi
   }
 }
 ```
+
+##### CommandInstance
+
+The `this` in a Vorpal action exposes a `CommandInstance` object with several methods. See `CommandInstance` section for more details.
