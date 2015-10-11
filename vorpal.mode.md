@@ -4,9 +4,10 @@ A `Mode` is an extension of the `Command` object, and is returned after `vorpal.
 
 ## API
 
-* [`.delimiter`](#modedelimiterstring)
-* [`.init`](#modeinitfunction)
-* [`.action`](#modeactionfunction)
+* [`vorpal.mode`](#vorpalmodecommanddescription)
+* [`mode.delimiter`](#modedelimiterstring)
+* [`mode.init`](#modeinitfunction)
+* [`mode.action`](#modeactionfunction)
 
 ### vorpal.mode(command[, description])
 
