@@ -33,3 +33,6 @@ You can build and publish your own extensions for Vorpal.
 ### [Events](https://github.com/dthree/vorpal/wiki/events)
 
 Vorpal is an event emitter and exposes custom events, useful for a programmatic control of Vorpal.
+
+### [FAQ](https://github.com/dthree/vorpal/wiki/FAQ)
+
