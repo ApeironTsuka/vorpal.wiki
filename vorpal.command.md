@@ -71,7 +71,9 @@ vorpal.command('foo <required> [optional] [variadic...]');
 
 You can optionally pass a `description` as the second parameter. This populates the automated help menu.
 
+```js
 vorpal.command('foo', 'Outputs bar.'); 
+```
 
 ```
 $ help
@@ -84,8 +86,10 @@ $ help
 
 Commands longer than one word will be grouped in the help menu.
 
+```js
 vorpal.command('do this'); 
 vorpal.command('do that and then <this>'); 
+```
 
 ```
 $ help
@@ -94,9 +98,6 @@ $ help
   Command Groups:
 
     do *     2 sub-commands.
-```
-
-
 ```
 
 #### .command.description(string)
