@@ -8,6 +8,7 @@ The `Command` object is the building block for all commands in your CLI app. Run
 * [`command.description`](#commanddescriptionstring)
 * [`command.alias`](#commandaliasstring)
 * [`command.option`](#commandoptionstring-description)
+* [`command.types`](#commandtypesobject)
 * [`command.hidden`](#commandhidden)
 * [`command.remove`](#commandremove)
 * [`command.help`](#commandhelp)
@@ -161,6 +162,27 @@ app~$ print these options -f --amount 8 -v -A --amazing
   A: true,
   amazing: true
 }}
+```
+
+#### .command.types(object)
+
+Explicitly types the data returned by given options.
+
+```js
+vorpal
+  .command('stringify')
+  .option('-a, --amount <amt>', 'A number to stringify.')
+  .types({
+    string: ['a', 'amount']
+  })
+  .action(function (args, cb) {
+    this.log(args.options);
+    cb();
+  });
+```
+```
+app~$ stringify -a 7
+{amount: '7'}         # would have otherwise been an integer
 ```
 
 #### .command.hidden()
