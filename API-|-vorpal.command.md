@@ -110,7 +110,7 @@ vorpal
   .description('outputs bar');
 ```
 
-#### .command.alias(string)
+#### .command.alias(name[, names...])
 
 Provides an alias to the command. If the user enters the alias, the original command will be fired.
 
