@@ -4,13 +4,13 @@ This page declares the API for the root of a Vorpal instance.
 
 ## API
 
-- [.parse](#parseargv-options)
-- [.delimiter](#delimiterstring)
-- [.show](#show)
-- [.find](#findstring)
-- [.exec](#execcommand-callback)
-- [.log](#logstringstrings)
-- [.pipe](#pipefunction)
+- [.parse](#vorpalparseargv-options)
+- [.delimiter](#vorpaldelimiterstring)
+- [.show](#vorpalshow)
+- [.find](#vorpalfindstring)
+- [.exec](#vorpalexeccommand-callback)
+- [.log](#vorpallogstring-strings)
+- [.pipe](#vorpalpipefunction)
 - [.use](#vorpaluseextension)
 
 #### vorpal.parse(argv[, options])
