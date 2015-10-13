@@ -17,4 +17,4 @@ module.exports = function(vorpal, options) {
 
 The options exist so the user can pass in customizations to your module. In documenting your `vorpal` extension, you would lay out your supported options for the user.
 
-[List of awesome Vorpal extensions.](https://github.com/vorpaljs/vorpal-awesome)
+[List of awesome Vorpal extensions.](https://github.com/vorpaljs/awesome-vorpaljs#vorpal-extensions)
