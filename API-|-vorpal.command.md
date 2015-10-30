@@ -26,7 +26,11 @@ vorpal
   .description('Outputs "bar".')
   .alias('foosball')
   .action(function(args, callback) {
-    this.log('bar');
+    if (args.options.verbose) {
+      this.log('foobar');
+    } else {
+      this.log('bar');
+    }
     callback();
   });
 ```
