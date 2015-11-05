@@ -3,7 +3,7 @@ Creating and publishing a Vorpal extension is simple. Simply expose your module 
 ```js
 module.exports = function(vorpal, options) {
   
-  vorpal.
+  vorpal
     .command("foo", "Outputs 'bar'.")
     .action(function(args, cb){
       this.log("bar");
