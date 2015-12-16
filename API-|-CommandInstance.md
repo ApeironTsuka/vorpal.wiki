@@ -6,9 +6,9 @@ The `commandInstance` in turn exposes additional methods for fine-grained contro
 
 ## API
 
-* [`commandInstance.log`](#commandInstancelogstring)
-* [`commandInstance.prompt`](#commandInstancepromptobject-callback)
-* [`commandInstance.delimiter`](#commandInstancedelimiterstring)
+* [`commandInstance.log`](#commandinstancelogstring-strings)
+* [`commandInstance.prompt`](#commandinstancepromptobject-callback)
+* [`commandInstance.delimiter`](#commandinstancedelimiterstring)
 
 #### commandInstance.log(string[, strings...])
 
