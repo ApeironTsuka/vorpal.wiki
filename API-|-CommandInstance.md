@@ -33,7 +33,7 @@ vorpal
   });
 ```
 
-##### commandInstance.prompt(object[, callback])
+#### commandInstance.prompt(object[, callback])
 
 Vorpal supports mid-command prompting. You can make full use of [Inquirer.js](https://www.npmjs.com/package/inquirer)'s `prompt` method, which is exposed through `this.prompt`.
 
@@ -67,7 +67,7 @@ dbsvr~$
 
 This includes support for *all* Inqurier prompt types.
 
-##### commandInstance.delimiter(string)
+#### commandInstance.delimiter(string)
 
 Change the prompt delimiter mid command. At the end of the command, this will reset to the delimiter assigned through `vorpal.delimiter()`.
 
