@@ -2,7 +2,7 @@ Vorpal extends `EventEmitter.prototype`. Simply use `vorpal.on('event', fn)` and
 
 - `command_registered`: Fires when `vorpal.command` registers a new command.
 
-- `client_keypress`: Fires on keypress on local client terminal.
+- `keypress`: Fires on keypress on local client terminal.
 
 - `client_prompt_submit`: Fires when the CLI prompt has been submitted with a command, including ''.
 
