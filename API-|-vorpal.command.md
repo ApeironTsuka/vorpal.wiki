@@ -14,6 +14,7 @@ The `Command` object is the building block for all commands in your CLI app. Run
 * [`command.help`](#commandhelp)
 * [`command.autocompletion`](#commandautocompletiontextiterationcallback)
 * [`command.action`](#commandactionfunction)
+* [`command.cancel`](#commandcancelfunction)
 
 #### vorpal.command(command[, description])
 
@@ -382,3 +383,20 @@ $myapp~$ order pizza pepperoni some other args -pod --size "medium" --no-anchovi
 ##### CommandInstance
 
 The `this` in a Vorpal action exposes a `CommandInstance` object with several methods. See `CommandInstance` section for more details.
+
+#### .command.cancel(function)
+
+Triggers a function if the user cancels mid the command using `[control]` + `c`.
+
+```js
+vorpal
+  .command('foo')
+  .action(function(args, cb){
+    // ... long, complicated action
+  })
+  .cancel(function () {
+    this.log('Didn\'t mother teach you to be patient?');
+    // ... cleanup code, as the
+    // command was halted mid-cycle.
+  });
+```
