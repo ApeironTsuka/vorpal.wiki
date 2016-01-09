@@ -131,6 +131,19 @@ bar
 app~$
 ```
 
+The arguments (required or optional, variadic or not) declared on `.comment()` will be apply to the aliases, you don't have to declare them again (in fact you must not).
+
+```js
+vorpal
+  .command('print [value]', 'Outputs the passed value.')
+  .alias('echo');
+```
+```bash
+app~$ echo something
+something
+app~$
+```
+
 #### .command.parse(parseFunction)
 
 Parse and alter the raw command entered by the user before it is executing. Useful for things such as auto-appending pipes to the command under certain conditions.
