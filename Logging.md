@@ -6,6 +6,7 @@ Logging can be hard to understand in Vorpal. This is due to the fact that Vorpal
 
 When logging within the context of a Vorpal command's `action`, it is important to always use `this.log`. The keyword `this` refers to a Vorpal [CommandInstance](https://github.com/dthree/vorpal/wiki/API-|-CommandInstance), which carries a special `log` method.
 
+```js
 vorpal
   .command('echo [command]')
   .action(function(args, callback) {
@@ -15,12 +16,13 @@ vorpal
     console.log(args.command); 
     callback();
   });
+```
 
 Using this method is important. Vorpal commands can [pipe](https://en.wikipedia.org/wiki/Pipeline_%28Unix%29) logging (called `stdout`) between processes. 
 
 Take the following example:
 
-```
+```bash
 vorpal-app$ echo foo | reverse | capitalize
 ```
 
