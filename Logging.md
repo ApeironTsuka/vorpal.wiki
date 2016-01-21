@@ -56,7 +56,7 @@ You may come across a situation where you need to log something independent of a
 
 ```js
 const vorpal = new Vorpal().show();
-console.log('Welcome to my amazing app!);
+console.log('Welcome to my amazing app!');
 ```
 
 Using `console.log` as above would create a problem as it would get in the way of the user's prompt, making an ugly situation. You can't use `this.log`, because you are not in the context of a CommandInstance.
@@ -65,7 +65,7 @@ The solution in this case is to use `vorpal.log`:
 
 ```js
 const vorpal = new Vorpal().show();
-vorpal.log('Welcome to my amazing app!);
+vorpal.log('Welcome to my amazing app!');
 ```
 
 The `vorpal.log` method will ensure your logging is drawn properly, but it will *not* pipe content through commands. 
