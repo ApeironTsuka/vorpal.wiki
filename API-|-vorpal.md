@@ -9,6 +9,7 @@ This page declares the API for the root of a Vorpal instance.
 - [.show](#vorpalshow)
 - [.find](#vorpalfindstring)
 - [.exec](#vorpalexeccommand-callback)
+- [.execSync](#vorpalexecsynccommand-args-options)
 - [.log](#vorpallogstring-strings)
 - [.pipe](#vorpalpipefunction)
 - [.use](#vorpaluseextension)
@@ -124,7 +125,7 @@ Returns a given command by its name. This is used instead of `vorpal.command()` 
   }
 ```
 
-#### vorpal.exec(command, [callback])
+#### vorpal.exec(command[, callback])
 
 Executes an API command string. Returns a callback or Promise.
 
@@ -164,6 +165,33 @@ vorpal.exec('prepare pizza', function(err, data) {
 ```
 
 *Gotcha: Vorpal commands are executed in sync. If you call `vorpal.exec` from within a Vorpal command, it will not execute until the current command has been completed.*
+
+#### vorpal.execSync(command[, options])
+
+Executes a synchronous Vorpal command. 
+
+```js
+console.log(vorpal.exec('echo foo'));
+// foo
+```
+
+Response is based on what is returned through the Vorpal command's `action`:
+
+```js
+vorpal.command('echo [words...]').action(function (args, cb) {
+  const resp = args.words.join(' ');
+  // Logs to stdout
+  this.log(resp);
+  // Returns to an async `vorpal.exec()`
+  cb(resp);
+  // Returns to sync `vorpal.execSync()`
+  return resp;
+});
+```
+
+##### Options
+
+- `fatal`: When `true`, Vorpal will throw an error when the executed command errors. When `false`, the error will be returned silently. Defaults to `false`.
 
 #### vorpal.log(string[, strings...])
 
