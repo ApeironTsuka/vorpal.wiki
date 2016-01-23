@@ -9,7 +9,7 @@ This page declares the API for the root of a Vorpal instance.
 - [.show](#vorpalshow)
 - [.find](#vorpalfindstring)
 - [.exec](#vorpalexeccommand-callback)
-- [.execSync](#vorpalexecsynccommand-args-options)
+- [.execSync](#vorpalexecsynccommand-options)
 - [.log](#vorpallogstring-strings)
 - [.pipe](#vorpalpipefunction)
 - [.use](#vorpaluseextension)
