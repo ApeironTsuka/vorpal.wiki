@@ -171,7 +171,7 @@ vorpal.exec('prepare pizza', function(err, data) {
 Executes a synchronous Vorpal command. 
 
 ```js
-console.log(vorpal.exec('echo foo'));
+console.log(vorpal.execSync('echo foo'));
 // foo
 ```
 
