@@ -250,7 +250,7 @@ vorpal
   .action(eat);
 ```
 
-For advanced usage, [visit the autocompletion page](#).
+For advanced usage, [visit the autocompletion page](https://github.com/dthree/vorpal/wiki/Docs-|-Autocomplete).
 
 #### .command.autocompletion(function)
 
