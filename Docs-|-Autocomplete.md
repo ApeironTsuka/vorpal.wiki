@@ -82,4 +82,76 @@ vorpal.command('feed [animal]')
   .action(feedThem);
 ```
 
-### Options
+### Option Autocompletion
+
+We can also give autocompletion for a command's options.
+
+Vorpal will automatically list out the possible options for a given command. Suppose feed had the options `--day` and `--amount`. After typing `feed horse`, we can add a `-` and press `tab` twice to get a list of the available options:
+
+```bash
+app$ feed horse -[tab] [tab]
+--amount  --day
+```
+
+We can then press `tab` to autocomplete a given option:
+
+```bash
+app$ feed horse --d [tab]
+app$ feed horse --day 
+```
+
+##### Using an Array
+
+Beyond just listing which options are available, Vorpal can autocomplete the possible option values based on information you provide. 
+
+To list the days of the week as possible values for the `day` option, pass an array into the third parameter of `command.option()`:
+
+```
+var days = ['Monday', 'Tuesday', 'Wednesday', '...'];
+vorpal.command('feed [animal]')
+  .option('--day', 'Day of the week to feed', days)
+  .action(feedThem);
+```
+
+And now:
+
+```bash
+app$ feed horse --day [tab] [tab]
+Monday  Tuesday  Wednesday  Thursday  Friday  Saturday  Sunday
+```
+
+#### Using a Function
+
+We can also call a function to get the possible values if needed:
+
+```js
+vorpal.command('feed [animal]')
+  .option('--day', 'Day of the week to feed', function () {
+    return getDaysOfWeek;
+  });
+  .action(feedThem);
+```
+
+##### Using a Callback
+
+We can turn it async by passing in a callback as the second parameter:
+
+```js
+vorpal.command('feed [animal]')
+  .option('--day', 'Day of the week to feed', function (input, callback) {
+    getDaysOfWeek(callback);
+  });
+  .action(feedThem);
+```
+
+##### Using a Promise
+
+We can return a promise as well:
+
+```js
+vorpal.command('feed [animal]')
+  .option('--day', 'Day of the week to feed', function () {
+    return getDaysOfWeekPromise;
+  });
+  .action(feedThem);
+```
