@@ -4,6 +4,17 @@ Vorpal supports powerful, robust tabbed autocompletion by default, along with cu
 
 This feature is designed to exactly mirror the Linux-style tabbed autocompletion you are familiar with.
 
+* [How it Works](#how-it-works)
+* [Command Autocompletion](#command-autocompletion)
+  - [Using a Function](#using-a-function)
+  - [Using a Callback](#using-a-callback)
+  - [Using a Promise](#using-a-promise)
+* [Option Autocompletion](#option-autocompletion)
+  - [Using an Array](#using-an-array)
+  - [Using a Function](#using-a-function-1)
+  - [Using a Callback](#using-a-callback-1)
+  - [Using a Promise](#using-a-promise-1)
+
 ### How it works
 
 Let's suppose you are running a Vorpal app with three commands registered: `eat`, `feed` and `water`. When you start the app and press `tab` twice, you'll get those three commands suggested:
