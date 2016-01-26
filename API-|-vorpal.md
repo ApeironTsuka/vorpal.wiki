@@ -218,7 +218,7 @@ Captures all session `stdout` piped through Vorpal and passes it through a custo
 ```js
 var onStdout = function(stdout) {
   app.writeToLog(stdout);
-  return ';
+  return '';
 }
 
 vorpal
