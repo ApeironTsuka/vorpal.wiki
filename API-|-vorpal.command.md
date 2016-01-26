@@ -12,7 +12,7 @@ The `Command` object is the building block for all commands in your CLI app. Run
 * [`command.hidden`](#commandhidden)
 * [`command.remove`](#commandremove)
 * [`command.help`](#commandhelp)
-* [`command.autocomplete`](#commandautocompletefunction)
+* [`command.autocomplete`](#commandautocompletearray-or-object-or-function)
 * [`command.autocompletion`](#commandautocompletionfunction)
 * [`command.action`](#commandactionfunction)
 * [`command.cancel`](#commandcancelfunction)
