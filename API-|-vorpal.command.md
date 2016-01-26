@@ -12,7 +12,8 @@ The `Command` object is the building block for all commands in your CLI app. Run
 * [`command.hidden`](#commandhidden)
 * [`command.remove`](#commandremove)
 * [`command.help`](#commandhelp)
-* [`command.autocompletion`](#commandautocompletiontextiterationcallback)
+* [`command.autocomplete`](#commandautocompletefunction)
+* [`command.autocompletion`](#commandautocompletionfunction)
 * [`command.action`](#commandactionfunction)
 * [`command.cancel`](#commandcancelfunction)
 
@@ -238,8 +239,22 @@ vorpal
     this.log('bar');
   });
 ```
+#### .command.autocomplete(array or object or function)
+
+Registers a custom tabbed autocomplete result for this command.
+
+```js
+vorpal
+  .command('eat [food]')
+  .autocomplete(['corn', 'steak', 'pasta'])
+  .action(eat);
+```
+
+For advanced usage, [visit the autocompletion page](#).
 
 #### .command.autocompletion(function)
+
+**This command is deprecated. Use `.command.autocomplete()` instead.**
 
 Registers a custom tabbed autocompletion for this command. 
 
@@ -262,7 +277,6 @@ vorpal
   .action(...);
 
 ```
-
 ##### Explanation
 
 If a user has typed part of a registered command, the default auto-completion will fill in the rest of the command:
@@ -280,49 +294,6 @@ cake  cookies  pie
 node~$ bake cookies 
 ```
 To further describe the implementation:
-
-```js
-vorpal
-  .command("bake", "Bakes a meal.")
-  .autocompletion(function(text, iteration, cb) {
-    
-    // The meals are all of the possible actions.
-    var meals = ["cookies", "pie", "cake"];
-    
-    // The iteration is the count of how many times
-    // the `tab` key was pressed in a row. You can
-    // make multiple presses return all of the options
-    // for the user's convenience. 
-    if (iteration > 1) {
-
-      // By returning an array of values, Vorpal
-      // will format them in a pretty fashion, as
-      // in the example above.
-      cb(void 0, meals);
-
-    } else {
-
-      // `this.match` is a helper function that will
-      // return the closest auto-completion match.
-      // Just makin' your job easier.
-      var match = this.match(text, meals);
-      
-      if (match) {
-
-        // If there is a good autocomplete, return
-        // it in the callback (first param is reserved
-        // for errors).
-        cb(void 0, meals);
-      } else {
-
-        // If you don't want to do anything, just
-        // return undefined.
-        cb(void 0, void 0);
-      }
-    }
-  })
-  .action(...);
-```
 
 #### .command.action(function)
 
