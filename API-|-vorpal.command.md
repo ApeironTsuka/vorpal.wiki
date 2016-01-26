@@ -7,7 +7,7 @@ The `Command` object is the building block for all commands in your CLI app. Run
 * [`vorpal.command`](#vorpalcommandcommanddescription)
 * [`command.description`](#commanddescriptionstring)
 * [`command.alias`](#commandaliasstring)
-* [`command.option`](#commandoptionstring-description)
+* [`command.option`](#commandoptionstring-description-autocomplete)
 * [`command.types`](#commandtypesobject)
 * [`command.hidden`](#commandhidden)
 * [`command.remove`](#commandremove)
@@ -157,7 +157,7 @@ vorpal
   });
 ```
 
-#### .command.option(string[, description])
+#### .command.option(string[, description[, autocomplete]])
 
 Extra options for the user. You can provide both short and long versions of an option, optional and required parameters. Results of an option are passed into the `.action` method's first parameter.
 
@@ -167,7 +167,7 @@ vorpal
   .option('-f, --force', 'Force file overwrite.')
   .option('-a, --amount <coffee>', 'Number of cups of coffee.')
   .option('-v, --verbosity [level]', 'Sets verbosity level.')
-  .option('-A', 'Does amazing things.')
+  .option('-A', 'Does amazing things.', ['Unicorn', 'Narwhal', 'Pixie'])
   .option('--amazing', 'Does amazing things')
   // ...
 ```
@@ -182,6 +182,7 @@ app~$ print these options -f --amount 8 -v -A --amazing
   amazing: true
 }}
 ```
+For details on implementing autocomplete, [visit the Autocomplete page](https://github.com/dthree/vorpal/wiki/Docs-|-Autocomplete).
 
 #### .command.types(object)
 
