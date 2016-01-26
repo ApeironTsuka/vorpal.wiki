@@ -20,7 +20,7 @@ Typing `f` and then pressing `tab` will autocomplete to `feed`:
 app$ f [tab]
 app$ feed 
 ```
-#### Command Autocompletion
+### Command Autocompletion
 
 Now suppose we want to suggest that one should feed the `cat`, `dog` or `horse`. We would register the following command in our app:
 
@@ -120,7 +120,7 @@ app$ feed horse --day [tab] [tab]
 Monday  Tuesday  Wednesday  Thursday  Friday  Saturday  Sunday
 ```
 
-#### Using a Function
+##### Using a Function
 
 We can also call a function to get the possible values if needed:
 
