@@ -11,6 +11,7 @@ This page declares the API for the root of a Vorpal instance.
 - [.exec](#vorpalexeccommand-callback)
 - [.execSync](#vorpalexecsynccommand-options)
 - [.log](#vorpallogstring-strings)
+- [.history](#vorpalhistoryid)
 - [.pipe](#vorpalpipefunction)
 - [.use](#vorpaluseextension)
 
@@ -210,6 +211,16 @@ console.log('Hello');
 ```
 
 *This command is not supported in Vantage.js.*
+
+#### vorpal.history(id)
+
+Sets up persistent history for your application. 
+
+The ID is a unique string you choose for your app, so the history does not cross up with other running Vorpal apps.
+
+```js
+vorpal.history('iTunes-remote');
+```
 
 #### vorpal.pipe(function)
 
