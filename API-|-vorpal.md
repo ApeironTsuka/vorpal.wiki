@@ -12,6 +12,7 @@ This page declares the API for the root of a Vorpal instance.
 - [.execSync](#vorpalexecsynccommand-options)
 - [.log](#vorpallogstring-strings)
 - [.history](#vorpalhistoryid)
+- [.help](#vorpalhelpfunction)
 - [.pipe](#vorpalpipefunction)
 - [.use](#vorpaluseextension)
 
@@ -232,6 +233,7 @@ vorpal.help(function (cmd) {
   result += `Here's my custom help content!...`;
   return result;
 });
+```
 
 If you want to access registered Vorpal commands, you can access them through `this.commands`, which returns an Array of them. *Warning: Internal access to a Vorpal command's sub properties is not a frozen API feature an may change for something cleaner.* 
 
