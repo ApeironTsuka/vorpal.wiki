@@ -222,6 +222,19 @@ The ID is a unique string you choose for your app, so the history does not cross
 vorpal.history('iTunes-remote');
 ```
 
+#### vorpal.help(function)
+
+Overrides the default help results for Vorpal. Function passes in the user's attempted command that triggered the help. Expects a string to be returned, which Vorpal will print.
+
+```js
+vorpal.help(function (cmd) {
+  let result = `${cmd} is an invalid command.\n\n`;
+  result += `Here's my custom help content!...`;
+  return result;
+});
+
+If you want to access registered Vorpal commands, you can access them through `this.commands`, which returns an Array of them. *Warning: Internal access to a Vorpal command's sub properties is not a frozen API feature an may change for something cleaner.* 
+
 #### vorpal.pipe(function)
 
 Captures all session `stdout` piped through Vorpal and passes it through a custom function. The string returned from the function is then logged.
