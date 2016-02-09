@@ -12,6 +12,7 @@ The `Command` object is the building block for all commands in your CLI app. Run
 * [`command.hidden`](#commandhidden)
 * [`command.remove`](#commandremove)
 * [`command.help`](#commandhelp)
+* [`command.validate`](#commandvalidatefunction)
 * [`command.autocomplete`](#commandautocompletearray-or-object-or-function)
 * [`command.autocompletion`](#commandautocompletionfunction)
 * [`command.action`](#commandactionfunction)
@@ -240,6 +241,31 @@ vorpal
     this.log('bar');
   });
 ```
+
+#### .command.validate(function)
+
+Validates the user's input on a command before the action is fired. If invalid, the command is not executed.
+
+Accepts a function that passes the user args in the same way as `command.action`. 
+
+- If `true` is returned, the command is executed. 
+- On returning `false`, the command is not executed and no message is sent to the user.
+- If a string is returned, it is logged and the command not executed.
+
+```js
+vorpal.command('magic password <password>')
+  .validate(function (args) {
+    if (args.password === app.secret) {
+      return true;
+    } else {
+      return 'Ah ah ah, you didn't say the magic word';
+    }
+  })
+  .action(allowInside);
+
+```
+The function passed into `command.validate` is executed within the same context as `vorpal.action`, so you can use `this.log` as well for your own direct logging.
+
 #### .command.autocomplete(array or object or function)
 
 Registers a custom tabbed autocomplete result for this command.
