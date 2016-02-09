@@ -258,12 +258,12 @@ vorpal.command('magic password <password>')
     if (args.password === app.secret) {
       return true;
     } else {
-      return 'Ah ah ah, you didn't say the magic word';
+      return 'Ah ah ah, you didn\'t say the magic word';
     }
   })
   .action(allowInside);
-
 ```
+
 The function passed into `command.validate` is executed within the same context as `vorpal.action`, so you can use `this.log` as well for your own direct logging.
 
 #### .command.autocomplete(array or object or function)
