@@ -12,6 +12,7 @@ This page declares the API for the root of a Vorpal instance.
 - [.execSync](#vorpalexecsynccommand-options)
 - [.log](#vorpallogstring-strings)
 - [.history](#vorpalhistoryid)
+- [.localStorage](#vorpallocalstorageid)
 - [.help](#vorpalhelpfunction)
 - [.pipe](#vorpalpipefunction)
 - [.use](#vorpaluseextension)
@@ -221,6 +222,18 @@ The ID is a unique string you choose for your app, so the history does not cross
 
 ```js
 vorpal.history('iTunes-remote');
+```
+
+#### vorpal.localStorage(id)
+
+Implements the W3C-compliant `localStorage` API.
+
+The ID is a unique string you choose for your app, so the storage does not cross up with other running Vorpal apps. After initiating `vorpal.localStorage`, it exposes the regular `localStorage` API. 
+
+```js
+vorpal.localStorage('iTunes-remote');
+vorpal.localStorage.setItem('foo', 'bar');
+console.log(vorpal.localStorage.getItem('foo')); // -> bar
 ```
 
 #### vorpal.help(function)
