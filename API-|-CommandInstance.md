@@ -41,7 +41,7 @@ Vorpal supports mid-command prompting. You can make full use of [Inquirer.js](ht
 vorpal.command('destroy database')
   .action(function(args, cb){
     const self = this;
-    this.prompt({
+    return this.prompt({
       type: 'confirm',
       name: 'continue',
       default: false,
