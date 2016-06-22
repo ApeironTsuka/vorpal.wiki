@@ -65,7 +65,7 @@ Good move.
 dbsvr~$
 ```
 
-This includes support for *all* Inqurier prompt types.
+This includes support for *all* Inquirer prompt types.
 
 #### commandInstance.delimiter(string)
 
