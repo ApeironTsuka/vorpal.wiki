@@ -341,7 +341,7 @@ command(...).action(function(args, cb){
 });
 
 // As a newly created Promise:
-command(...).action(function(args, cb){
+command(...).action(function(args){
   return new Promise(function(resolve, reject) {
     if (skiesAlignTonight) {
       resolve();
