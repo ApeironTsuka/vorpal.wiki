@@ -1,0 +1,1 @@
+nodemon messes up vorpal command history
