@@ -7,6 +7,7 @@ This page declares the API for the root of a Vorpal instance.
 - [.parse](#vorpalparseargv-options)
 - [.delimiter](#vorpaldelimiterstring)
 - [.show](#vorpalshow)
+- [.hide](#vorpalhide)
 - [.find](#vorpalfindstring)
 - [.exec](#vorpalexeccommand-callback)
 - [.execSync](#vorpalexecsynccommand-options)
@@ -115,6 +116,24 @@ instance0~$ switch 1
 instance1~$ switch 2
 instance2~$ switch 0
 instance0~$
+```
+#### vorpal.hide()
+
+Dettaches the TTY's CLI prompt to that given instance of Vorpal. 
+
+```js
+// ... (your app's code)
+
+vorpal
+  .delimiter('pg-cli:')
+  .show();
+  
+vorpal
+  .command('disable', 'Disables Vorpal. No input will be read or accepted for 10 seconds.')
+  .action(function(args, cb){
+    vorpal.hide();
+    setTimeout(function() { vorpal.show(); });
+  });
 ```
 
 #### vorpal.find(string)
