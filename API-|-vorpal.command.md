@@ -17,6 +17,7 @@ The `Command` object is the building block for all commands in your CLI app. Run
 * [`command.autocompletion`](#commandautocompletionfunction)
 * [`command.action`](#commandactionfunction)
 * [`command.cancel`](#commandcancelfunction)
+* [`command.allowUnknownOptions`](#commandallowunknownoptions)
 
 #### vorpal.command(command[, description])
 
@@ -409,5 +410,18 @@ vorpal
     this.log('Didn\'t mother teach you to be patient?');
     // ... cleanup code, as the
     // command was halted mid-cycle.
+  });
+```
+
+#### .command.allowUnknownOptions()
+
+Allow for unknown options to be passed into a command. Disable options validation.
+
+```js
+vorpal
+  .command('foo')
+  .allowUnknownOptions()
+  .action(function(args, cb){
+    // ...action
   });
 ```
