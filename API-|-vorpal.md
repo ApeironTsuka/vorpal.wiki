@@ -39,13 +39,10 @@ app$
 When `use: 'minimist'` is passed in as an option, `.parse` will instead expose the `minimist` module's main method and return the results, executing no commands.
 
 ```js
-var results = vorpal.parse('foo -baz', {use: 'minimist'});
-/* { _: ['foo'],
-  b: true,
-  a: true,
-  z: true
-} */
-
+// Assuming the program was invoked with this command line:
+// node index.js --file testing.txt -baz
+var results = vorpal.parse(process.argv, {use: 'minimist'});
+// results would be: { _: [], file: 'testing.txt', b: true, a: true, z: true }
 ```
 
 #### vorpal.delimiter(string)
