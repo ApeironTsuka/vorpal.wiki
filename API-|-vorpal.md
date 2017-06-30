@@ -129,7 +129,7 @@ vorpal
   .command('disable', 'Disables Vorpal. No input will be read or accepted for 10 seconds.')
   .action(function(args, cb){
     vorpal.hide();
-    setTimeout(function() { vorpal.show(); });
+    setTimeout(function() { vorpal.show(); }, 10000);
   });
 ```
 
