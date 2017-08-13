@@ -9,7 +9,6 @@ Provides tools for direct and easy manipulation of your screen, including editin
 - [`ui.imprint`](#uiimprint)
 - [`ui.submit`](#uisubmittext)
 - [`ui.cancel`](#uicancel)
-- [`ui.imprint`](#uiimprint)
 - [`ui.redraw`](#uiredrawtext-text)
 - [`ui.redraw.clear`](#uiredrawclear)
 - [`ui.redraw.done`](#uiredrawdone)
