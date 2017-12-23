@@ -178,8 +178,7 @@ app~$ print these options -f --amount 8 -v -A --amazing
 { options: {
   force: true, 
   amount: 8, 
-  verbosity: 
-  true, 
+  verbosity: true, 
   A: true,
   amazing: true
 }}
