@@ -134,7 +134,7 @@ bar
 app~$
 ```
 
-The arguments (required or optional, variadic or not) declared on `.command()` will be apply to the aliases, you don't have to declare them again (in fact you must not).
+The arguments (required or optional, variadic or not) declared on `.command()` will be applied to the aliases, you don't have to declare them again (in fact you must not).
 
 ```js
 vorpal
