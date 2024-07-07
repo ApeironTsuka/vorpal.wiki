@@ -9,7 +9,7 @@ When logging within the context of a Vorpal command's `action`, it is important 
 ```js
 vorpal
   .command('echo [command]')
-  .action(function(args, callback) {
+  .action(function (args, callback) {
     // This will properly log to your terminal.
     this.log(args.command);
     // This will create problems.

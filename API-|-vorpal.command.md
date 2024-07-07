@@ -29,7 +29,7 @@ vorpal
   .option('-v, --verbose', 'Print foobar instead.')
   .description('Outputs "bar".')
   .alias('foosball')
-  .action(function(args, callback) {
+  .action(function (args, callback) {
     if (args.options.verbose) {
       this.log('foobar');
     } else {
@@ -155,7 +155,7 @@ Parse and alter the raw command entered by the user before it is executing. Usef
 vorpal
   .command('blabber', 'Outputs a whole bunch of text.')
   .parse(function (command, args) { 
-    return command + ' | less';   
+    return command + ' | less';
   });
 ```
 
@@ -237,7 +237,7 @@ vorpal
   .help(function (args) {
     this.log('This command outputs "bar".');
   })
-  .action(function(args, cb){
+  .action(function (args, cb) {
     this.log('bar');
   });
 ```
@@ -279,31 +279,6 @@ vorpal
 
 For advanced usage, [visit the autocompletion page](https://github.com/dthree/vorpal/wiki/Docs-|-Autocomplete).
 
-#### .command.autocompletion(function)
-
-**This command is deprecated. Use `.command.autocomplete()` instead.**
-
-Registers a custom tabbed autocompletion for this command. 
-
-```js
-vorpal
-  .command("bake", "Bakes a meal.")
-  .autocompletion(function(text, iteration, cb) {
-    var meals = ["cookies", "pie", "cake"];
-    if (iteration > 1) {
-      cb(void 0, meals);
-    } else {
-      var match = this.match(text, meals);
-      if (match) {
-        cb(void 0, meals);
-      } else {
-        cb(void 0, void 0);
-      }
-    }
-  })
-  .action(...);
-
-```
 ##### Explanation
 
 If a user has typed part of a registered command, the default auto-completion will fill in the rest of the command:
@@ -326,13 +301,13 @@ To further describe the implementation:
 
 This is the action execution function of a given command. It passes in an `arguments` object and `callback`.
 
-Actions are executed async and must either call the passed `callback` upon completion or return a `Promise`.
+Actions are executed async and must either call the passed `callback` upon completion, return a `Promise`, or use the `async` keyword.
 
 ```js
 // As a callback:
-command(...).action(function(args, cb){
-  var self = this;
-  doSomethingAsync(function(results){
+command(...).action(function (args, cb) {
+  const self = this;
+  doSomethingAsync(function (results) {
     self.log(results);
     // If this is not called, Vorpal will not 
     // return its CLI prompt after command completion.
@@ -341,8 +316,8 @@ command(...).action(function(args, cb){
 });
 
 // As a newly created Promise:
-command(...).action(function(args){
-  return new Promise(function(resolve, reject) {
+command(...).action(function (args) {
+  return new Promise(function (resolve, reject) {
     if (skiesAlignTonight) {
       resolve();
     } else {
@@ -351,9 +326,15 @@ command(...).action(function(args){
   });
 });
 
-// Or as a pre-packaged promise of your app:
-command(...).action(function(args, cb){
+// As a pre-packaged promise of your app:
+command(...).action(function (args, cb) {
   return app.promisedAction(args.action);
+});
+
+// Or as an async function:
+command(...).action(async function (args) {
+  doWhateverYouWant();
+  await someOtherPromise();
 });
 ```
 

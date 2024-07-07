@@ -118,7 +118,7 @@ Beyond just listing which options are available, Vorpal can autocomplete the pos
 To list the days of the week as possible values for the `day` option, pass an array into the third parameter of `command.option()`:
 
 ```
-var days = ['Monday', 'Tuesday', 'Wednesday', '...'];
+const days = ['Monday', 'Tuesday', 'Wednesday', '...'];
 vorpal.command('feed [animal]')
   .option('--day', 'Day of the week to feed', days)
   .action(feedThem);

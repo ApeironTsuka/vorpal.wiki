@@ -18,7 +18,7 @@ vorpal
   .mode('repl')
   .description('Enters the user into a REPL session.')
   .delimiter('repl:')
-  .action(function(command, callback) {
+  .action(function (command, callback) {
     this.log(eval(command));
   });
 ```
@@ -38,7 +38,7 @@ node~$
 
 #### mode.delimiter(string)
 
-Add on an additional delimiter string to one's Vorpal prompt upon entering the mode, so the user can differentiate what state he is in.
+Add on an additional delimiter string to one's Vorpal prompt upon entering the mode, so the user can differentiate what state they are in.
 
 ```js
 vorpal
@@ -52,7 +52,7 @@ vorpal
 ```bash
 node~$ 
 node~$ repl
-node~$ you are in repl>  
+node~$ you are in repl>
 ```
 #### mode.init(function)
 
@@ -67,8 +67,8 @@ vorpal
     callback();
   })
   .action(function(command, callback) {
-    var self = this;
-    app.query(command, function(res){
+    const self = this;
+    app.query(command, function (res) {
       self.log(res);
       callback();
     });

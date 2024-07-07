@@ -41,7 +41,7 @@ When `use: 'minimist'` is passed in as an option, `.parse` will instead expose t
 ```js
 // Assuming the program was invoked with this command line:
 // node index.js --file testing.txt -baz
-var results = vorpal.parse(process.argv, {use: 'minimist'});
+const results = vorpal.parse(process.argv, {use: 'minimist'});
 // results would be: { _: [], file: 'testing.txt', b: true, a: true, z: true }
 ```
 
@@ -73,7 +73,7 @@ vorpal
   
 vorpal
   .command('sql <query>', 'Executes arbitrary sql.')
-  .action(function(args, cb){
+  .action(function (args, cb) {
     return app.execSQL(args.query);
   });
 ```
@@ -93,15 +93,15 @@ pg-cli~$
 As a note, multiple instances of Vorpal can run in the same Node instance. However, only one can be 'attached' to your TTY. The last instance given the `show()` command will be attached, and the previously shown instances will detach.
 
 ```js
-var instances = []
-for (var i = 0; i < 3; ++i) {
+let instances = [];
+for (let i = 0; i < 3; i++) {
   instances[i] = new Vorpal()
-    .delimiter('instance' + i + '~$')
+    .delimiter(`instance${i}~\$`)
     .command('switch <instance>', 'Switches prompt to another instance.')
-    .action(function(args, cb){
+    .action(function (args, cb) {
       instances[args.instance].show();
       cb();
-    })
+    });
 }
 
 instances[0].show();
@@ -127,9 +127,9 @@ vorpal
   
 vorpal
   .command('disable', 'Disables Vorpal. No input will be read or accepted for 10 seconds.')
-  .action(function(args, cb){
+  .action(function (args, cb) {
     vorpal.hide();
-    setTimeout(function() { vorpal.show(); }, 10000);
+    setTimeout(function () { vorpal.show(); }, 10000);
   });
 ```
 
@@ -138,7 +138,7 @@ vorpal
 Returns a given command by its name. This is used instead of `vorpal.command()` as `.command` will overwrite a given command. If command is not found, `undefined` is returned.
 
 ```js
-  var help = vorpal.find('help');
+  const help = vorpal.find('help');
   if (help) { 
     help.hidden() 
   }
@@ -150,31 +150,49 @@ Executes an API command string. Returns a callback or Promise.
 
 ```js
 // Using Promises:
-vorpal.exec('get ingredients').then(function(data){
+vorpal.exec('get ingredients').then(function (data) {
   return vorpal.exec('roll dough');
-}).then(function(data){
+}).then(function (data) {
   return vorpal.exec('add cheese');
-}).then(function(data){
+}).then(function (data) {
   return vorpal.exec('add pepperoni');
-}).then(function(data){
+}).then(function (data) {
   return vorpal.exec('shape crust');
-}).then(function(data){
+}).then(function (data) {
   return vorpal.exec('insert into oven');
-}).then(function(data){
+}).then(function (data) {
   return vorpal.exec('wait 480000');
-}).then(function(data){
+}).then(function (data) {
   return vorpal.exec('remove from oven');
-}).then(function(data){
+}).then(function (data) {
   return vorpal.exec('enjoy');
 }).catch(function(err){
   console.log('Error baking pizza: ' + err);
   app.orderOut();
 });
 
+// Using async:
+vorpal.exec('get ingredients').then(async function (data) {
+  try {
+    await vorpal.exec('roll dough');
+    await vorpal.exec('add cheese');
+    await vorpal.exec('add pepperoni');
+    await vorpal.exec('shape crust');
+    await vorpal.exec('insert into oven');
+    await vorpal.exec('wait 480000');
+    await vorpal.exec('remove from oven');
+    await vorpal.exec('enjoy');
+  } catch (err) {
+    console.log('Error baking pizza: ' + err);
+    app.orderOut();
+  }
+});
+
+
 // Using callbacks:
-vorpal.exec('prepare pizza', function(err, data) {
+vorpal.exec('prepare pizza', function (err, data) {
   if (!err) {
-    vorpal.exec('bake pizza', function(err, pizza){
+    vorpal.exec('bake pizza', function (err, pizza) {
       if (!err) {
         app.eat(pizza);
       }
@@ -271,7 +289,7 @@ If you want to access registered Vorpal commands, you can access them through `t
 Captures all session `stdout` piped through Vorpal and passes it through a custom function. The string returned from the function is then logged.
 
 ```js
-var onStdout = function(stdout) {
+const onStdout = function(stdout) {
   app.writeToLog(stdout);
   return '';
 }
@@ -286,10 +304,10 @@ vorpal.log('Hello');
 
 Vorpal supports command extensions and this is the primary reason for supporting sub-commands. For example, someone could create a suite of server diagnostic commands under the namespace `system` and publish it as `vorpal-system`.
 
-The `vorpal.use()` method is for importing extensions. It expects a Node module (exposed as a `function`). You can also pass in the string of the module as an alternative, and `vorpal` will `require` it for you.
+The `vorpal.use()` method is for importing extensions. It expects a Node module (exposed as a `function`). You can also pass in the string of the module as an alternative, and `vorpal` will `import` it for you.
 
 ```js
-var system = require('vorpal-system');
+import system from 'vorpal-system';
 vorpal.use(system);
 
 /* 
@@ -301,6 +319,6 @@ vorpal.use(system);
 ```
 
 ```js
-// Does the same thing as above.
-vorpal.use('vorpal-system');
+// Does the same thing as above. Returns a Promise waiting for the `import` to finish.
+vorpal.use('vorpal-system').then(...);
 ```

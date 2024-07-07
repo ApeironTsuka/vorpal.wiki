@@ -1,4 +1,4 @@
-Vorpal extends `EventEmitter.prototype`. Simply use `vorpal.on('event', fn)` and `vorpal.emit('event', data)`. The following events are supported:
+Vorpal inherits from `EventEmitter`. Simply use `vorpal.on('event', fn)` and `vorpal.emit('event', data)`. The following events are supported:
 
 - `command_registered`: Fires when `vorpal.command` registers a new command.
 

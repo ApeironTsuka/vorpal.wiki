@@ -19,7 +19,7 @@ Gets or sets the user's delimiter (message) on the current `vorpal` prompt. If n
 
 ```js
 vorpal.ui.delimiter('NaN: ');
-setInterval(function() {
+setInterval(function () {
   vorpal.ui.delimiter(vorpal.ui.delimiter() + 'NaN: ');
 }, 1000);
 ```
@@ -35,7 +35,7 @@ NaN: NaN: NaN: NaN: NaN:
 Gets or sets the the user's input text on the current `vorpal` prompt. If no parameter is passed, the current input will be gotten. Otherwise, the input will be overridden. 
 
 ```js
-setInterval(function() {
+setInterval(function () {
   vorpal.ui.input(vorpal.ui.input() + 'NaN');
   vorpal.log(vorpal.ui.input());
 }, 1000);
@@ -52,7 +52,7 @@ app$ NaNNaNNaNNaN
 Logs current prompt `delimiter` and `input` values, and returns to the same prompt. This is good for uses such as tabbed auto-completion.
 
 ```js
-setTimeout(function() {
+setTimeout(function () {
   vorpal.ui.imprint();
   vorpal.log('cheese  pepperoni  olives  anchovies');
 }, 2000);
@@ -69,7 +69,7 @@ app~$ i want
 Submits the active `vorpal` prompt as if the user entered a command and pressed enter. The `text` is the value passed as the result of the command.
 
 ```js
-setTimeout(function() {
+setTimeout(function () {
   vorpal.ui.submit('help');
 }, 2000);
 ```
@@ -87,7 +87,7 @@ app~$
 Cancels the active `vorpal` prompt. This will break the regular `vorpal` prompt loop, and will, if nothing else is executed afterward, therefore exit the application.  This can also be used to cancel custom `Inquirer` prompts called within a command's execution. When cancelled, the command's callback is not called.
 
 ```js
-setTimeout(function() {
+setTimeout(function () {
   vorpal.ui.cancel();
 }, 2000);
 ```
@@ -105,7 +105,7 @@ setInterval(function () {
   vorpal.ui.redraw('\n\n' + Math.random() + '\n\n');
 }, 1000);
 ```
-*Note: If `vorpal` is currently mid a prompt, it the prompt will not be drawn after `ui.redraw` is called. To re-show the prompt, use `ui.redraw.done()` afterwards.*
+*Note: If `vorpal` is currently mid a prompt, then the prompt will not be drawn after `ui.redraw` is called. To re-show the prompt, use `ui.redraw.done()` afterwards.*
 
 #### ui.redraw.clear()
 
@@ -117,7 +117,7 @@ function draw() {
   vorpal.ui.redraw('\n\n' + Math.random() + '\n\n');
   if (ctr < 10) {
     ctr++;
-    setTimeout(function (){
+    setTimeout(function () {
       draw();
     }, 200)
   } else {
